@@ -9,6 +9,17 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/leaves")
+@CrossOrigin(
+        origins = "http://localhost:5173",
+        allowedHeaders = "*",
+        methods = {
+                RequestMethod.GET,
+                RequestMethod.POST,
+                RequestMethod.PUT,
+                RequestMethod.DELETE,
+                RequestMethod.OPTIONS
+        }
+)
 public class LeaveController {
 
     private final LeaveService leaveService;
@@ -19,7 +30,9 @@ public class LeaveController {
 
     @PostMapping
     public ResponseEntity<Leave> applyLeave(@RequestBody Leave leave) {
-        return ResponseEntity.ok(leaveService.applyLeave(leave));
+        return ResponseEntity.ok(
+                leaveService.applyLeave(leave)
+        );
     }
 
     @GetMapping("/employee/{employeeId}")
@@ -33,7 +46,9 @@ public class LeaveController {
 
     @GetMapping
     public ResponseEntity<List<Leave>> getAllLeaves() {
-        return ResponseEntity.ok(leaveService.getAllLeaves());
+        return ResponseEntity.ok(
+                leaveService.getAllLeaves()
+        );
     }
 
     @PutMapping("/{id}/approve")

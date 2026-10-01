@@ -86,25 +86,44 @@ function Dashboard() {
             </button>
           </div>
 
+          {/* Navigation Buttons */}
+          <div className="mt-8 flex flex-wrap gap-3">
+
+            <button
+              onClick={() => navigate("/employees/add")}
+              className="rounded-md bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
+            >
+              + Add Employee
+            </button>
+
+            <button
+              onClick={() => navigate("/attendance")}
+              className="rounded-md bg-green-600 px-5 py-2 text-white hover:bg-green-700"
+            >
+              Attendance
+            </button>
+
+            <button
+              onClick={() => navigate("/leave")}
+              className="rounded-md bg-purple-600 px-5 py-2 text-white hover:bg-purple-700"
+            >
+              Leave Management
+            </button>
+
+          </div>
+
           <div className="mt-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-2xl font-semibold text-gray-800">
-                  Employees
-                </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
-                  Employees fetched from employee-service
-                </p>
-              </div>
+            <div>
+              <h2 className="text-2xl font-semibold text-gray-800">
+                Employees
+              </h2>
 
-              <button
-                onClick={() => navigate("/employees/add")}
-                className="rounded-md bg-blue-600 px-5 py-2 text-white hover:bg-blue-700"
-              >
-                + Add Employee
-              </button>
+              <p className="mt-1 text-sm text-gray-500">
+                Employees fetched from employee-service
+              </p>
             </div>
+
           </div>
 
           {loading && (
@@ -127,7 +146,9 @@ function Dashboard() {
 
           {!loading && !error && employees.length > 0 && (
             <div className="mt-6 overflow-x-auto">
+
               <table className="w-full border-collapse border">
+
                 <thead>
                   <tr className="bg-gray-100">
 
@@ -159,7 +180,9 @@ function Dashboard() {
                 </thead>
 
                 <tbody>
+
                   {employees.map((employee) => (
+
                     <tr key={employee.id}>
 
                       <td className="border px-4 py-3">
@@ -183,12 +206,16 @@ function Dashboard() {
                       </td>
 
                       <td className="border px-4 py-3">
-                      <button
-                        onClick={() => navigate(`/employees/edit/${employee.id}`)}
-                        className="mr-2 rounded-md bg-yellow-500 px-4 py-2 text-sm text-white hover:bg-yellow-600"
-                      >
-                        Edit
-                      </button>
+
+                        <button
+                          onClick={() =>
+                            navigate(`/employees/edit/${employee.id}`)
+                          }
+                          className="mr-2 rounded-md bg-yellow-500 px-4 py-2 text-sm text-white hover:bg-yellow-600"
+                        >
+                          Edit
+                        </button>
+
                         <button
                           onClick={() =>
                             handleDeleteEmployee(employee.id)
@@ -200,16 +227,22 @@ function Dashboard() {
                             ? "Deleting..."
                             : "Delete"}
                         </button>
+
                       </td>
 
                     </tr>
+
                   ))}
+
                 </tbody>
+
               </table>
+
             </div>
           )}
 
         </div>
+
       </div>
     </div>
   )

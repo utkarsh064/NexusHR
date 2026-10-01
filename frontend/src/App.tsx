@@ -4,6 +4,8 @@ import Dashboard from "./pages/dashboard/Dashboard"
 import EmployeeForm from "./pages/employees/EmployeeForm"
 import ProtectedRoute from "./components/protected/ProtectedRoute"
 import EditEmployeeForm from "./pages/employees/EditEmployeeForm"
+import Attendance from "./pages/attendance/Attendance"
+import Leave from "./pages/leave/Leave"
 
 function App() {
   return (
@@ -34,6 +36,22 @@ function App() {
           element={
             <ProtectedRoute>
               <EditEmployeeForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/leave"
+          element={
+            <ProtectedRoute>
+              <Leave />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/attendance"
+          element={
+            <ProtectedRoute>
+              <Attendance />
             </ProtectedRoute>
           }
         />
