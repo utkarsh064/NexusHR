@@ -227,6 +227,12 @@ function Dashboard() {
                             ? "Deleting..."
                             : "Delete"}
                         </button>
+                        <button
+                          onClick={() => navigate("/payroll")}
+                          className="rounded bg-purple-600 px-4 py-2 text-white hover:bg-purple-700"
+                        >
+                          Payroll Management
+                        </button>
 
                       </td>
 
