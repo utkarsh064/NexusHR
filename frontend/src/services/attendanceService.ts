@@ -77,3 +77,12 @@ export async function getEmployeeAttendance(
 
   return response.json()
 }
+export async function getAttendanceCount(
+  employeeId: number,
+): Promise<number> {
+  const attendance = await getEmployeeAttendance(employeeId)
+
+  return attendance.filter(
+    (record) => record.status === "PRESENT",
+  ).length
+}

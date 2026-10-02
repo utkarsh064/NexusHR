@@ -63,6 +63,33 @@ export async function getEmployeePerformances(
   return response.json()
 }
 
+export async function getAllPerformances(): Promise<Performance[]> {
+  const accessToken = localStorage.getItem("accessToken")
+
+  const response = await fetch(
+    `${API_BASE_URL}/performances`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+    },
+  )
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch all performances")
+  }
+
+  return response.json()
+}
+
+export async function getPerformanceCount(): Promise<number> {
+  const performances = await getAllPerformances()
+
+  return performances.length
+}
+
 export async function updatePerformance(
   id: number,
   performance: CreatePerformanceRequest,

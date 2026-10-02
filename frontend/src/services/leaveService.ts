@@ -120,3 +120,12 @@ export async function rejectLeave(id: number): Promise<Leave> {
 
   return response.json()
 }
+export async function getPendingLeaveCount(
+  employeeId: number,
+): Promise<number> {
+  const leaves = await getEmployeeLeaves(employeeId)
+
+  return leaves.filter(
+    (leave) => leave.status === "PENDING",
+  ).length
+}

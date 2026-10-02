@@ -1,15 +1,24 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
+
 import {
   getEmployees,
   deleteEmployee,
   type Employee,
 } from "@/services/employeeService"
 
+import { getAttendanceCount } from "@/services/attendanceService"
+import { getPendingLeaveCount } from "@/services/leaveService"
+import { getPerformanceCount } from "@/services/performanceService"
+
 function Dashboard() {
   const navigate = useNavigate()
 
   const [employees, setEmployees] = useState<Employee[]>([])
+  const [attendanceCount, setAttendanceCount] = useState(0)
+  const [pendingLeaveCount, setPendingLeaveCount] = useState(0)
+  const [performanceCount, setPerformanceCount] = useState(0)
+
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [deletingId, setDeletingId] = useState<number | null>(null)
@@ -22,18 +31,60 @@ function Dashboard() {
   }
 
   useEffect(() => {
-    const loadEmployees = async () => {
+    const loadDashboardData = async () => {
       try {
-        const data = await getEmployees()
-        setEmployees(data)
+        setError("")
+
+        // Get all employees
+        const employeeData = await getEmployees()
+
+        setEmployees(employeeData)
+
+        // Get attendance and pending leave count
+        if (employeeData.length > 0) {
+          // Attendance count
+          const attendanceCounts = await Promise.all(
+            employeeData.map((employee) =>
+              getAttendanceCount(employee.id)
+            )
+          )
+
+          const totalAttendance = attendanceCounts.reduce(
+            (total, count) => total + count,
+            0
+          )
+
+          setAttendanceCount(totalAttendance)
+
+          // Pending leave count
+          const leaveCounts = await Promise.all(
+            employeeData.map((employee) =>
+              getPendingLeaveCount(employee.id)
+            )
+          )
+
+          const totalPendingLeaves = leaveCounts.reduce(
+            (total, count) => total + count,
+            0
+          )
+
+          setPendingLeaveCount(totalPendingLeaves)
+          const totalPerformanceReviews = await getPerformanceCount()
+
+          setPerformanceCount(totalPerformanceReviews)
+        } else {
+          setAttendanceCount(0)
+          setPendingLeaveCount(0)
+          setPerformanceCount(0)
+        }
       } catch (error) {
-        setError("Failed to load employees")
+        setError("Failed to load dashboard data")
       } finally {
         setLoading(false)
       }
     }
 
-    loadEmployees()
+    loadDashboardData()
   }, [])
 
   const handleDeleteEmployee = async (id: number) => {
@@ -52,7 +103,9 @@ function Dashboard() {
       await deleteEmployee(id)
 
       setEmployees((currentEmployees) =>
-        currentEmployees.filter((employee) => employee.id !== id)
+        currentEmployees.filter(
+          (employee) => employee.id !== id
+        )
       )
     } catch (error) {
       setError("Failed to delete employee")
@@ -67,6 +120,7 @@ function Dashboard() {
 
         <div className="rounded-xl border bg-white p-8 shadow-sm">
 
+          {/* Header */}
           <div className="flex items-center justify-between">
 
             <div>
@@ -128,6 +182,79 @@ function Dashboard() {
 
           </div>
 
+          {/* Key Metrics */}
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            {/* Total Employees */}
+            <div className="rounded-xl border bg-blue-50 p-5 shadow-sm">
+
+              <p className="text-sm font-medium text-gray-600">
+                Total Employees
+              </p>
+
+              <p className="mt-2 text-3xl font-bold text-blue-600">
+                {employees.length}
+              </p>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Employees in the system
+              </p>
+
+            </div>
+
+            {/* Attendance */}
+            <div className="rounded-xl border bg-green-50 p-5 shadow-sm">
+
+              <p className="text-sm font-medium text-gray-600">
+                Attendance
+              </p>
+
+              <p className="mt-2 text-3xl font-bold text-green-600">
+                {attendanceCount}
+              </p>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Present attendance records
+              </p>
+
+            </div>
+
+            {/* Leave */}
+            <div className="rounded-xl border bg-purple-50 p-5 shadow-sm">
+
+              <p className="text-sm font-medium text-gray-600">
+                Leave Requests
+              </p>
+
+              <p className="mt-2 text-3xl font-bold text-purple-600">
+                {pendingLeaveCount}
+              </p>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Pending leave requests
+              </p>
+
+            </div>
+
+            {/* Performance */}
+            <div className="rounded-xl border bg-orange-50 p-5 shadow-sm">
+
+              <p className="text-sm font-medium text-gray-600">
+                Performance Reviews
+              </p>
+
+           <p className="mt-2 text-3xl font-bold text-orange-600">
+             {performanceCount}
+           </p>
+
+           <p className="mt-1 text-sm text-gray-500">
+             Performance records
+           </p>
+            </div>
+
+          </div>
+
+          {/* Employees Section */}
           <div className="mt-8">
 
             <div>
@@ -142,24 +269,28 @@ function Dashboard() {
 
           </div>
 
+          {/* Loading */}
           {loading && (
             <p className="mt-6 text-gray-600">
-              Loading employees...
+              Loading dashboard...
             </p>
           )}
 
+          {/* Error */}
           {error && (
             <p className="mt-6 text-red-600">
               {error}
             </p>
           )}
 
+          {/* No Employees */}
           {!loading && !error && employees.length === 0 && (
             <p className="mt-6 text-gray-500">
               No employees found.
             </p>
           )}
 
+          {/* Employee Table */}
           {!loading && !error && employees.length > 0 && (
             <div className="mt-6 overflow-x-auto">
 
@@ -225,7 +356,9 @@ function Dashboard() {
 
                         <button
                           onClick={() =>
-                            navigate(`/employees/edit/${employee.id}`)
+                            navigate(
+                              `/employees/edit/${employee.id}`
+                            )
                           }
                           className="mr-2 rounded-md bg-yellow-500 px-4 py-2 text-sm text-white hover:bg-yellow-600"
                         >
@@ -236,7 +369,9 @@ function Dashboard() {
                           onClick={() =>
                             handleDeleteEmployee(employee.id)
                           }
-                          disabled={deletingId === employee.id}
+                          disabled={
+                            deletingId === employee.id
+                          }
                           className="rounded-md bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {deletingId === employee.id
