@@ -68,6 +68,7 @@ function Dashboard() {
         <div className="rounded-xl border bg-white p-8 shadow-sm">
 
           <div className="flex items-center justify-between">
+
             <div>
               <h1 className="text-3xl font-bold text-blue-600">
                 NexusHR Dashboard
@@ -84,6 +85,7 @@ function Dashboard() {
             >
               Logout
             </button>
+
           </div>
 
           {/* Navigation Buttons */}
@@ -108,6 +110,20 @@ function Dashboard() {
               className="rounded-md bg-purple-600 px-5 py-2 text-white hover:bg-purple-700"
             >
               Leave Management
+            </button>
+
+            <button
+              onClick={() => navigate("/payroll")}
+              className="rounded-md bg-indigo-600 px-5 py-2 text-white hover:bg-indigo-700"
+            >
+              Payroll Management
+            </button>
+
+            <button
+              onClick={() => navigate("/performance")}
+              className="rounded-md bg-orange-600 px-5 py-2 text-white hover:bg-orange-700"
+            >
+              Performance Management
             </button>
 
           </div>
@@ -226,12 +242,6 @@ function Dashboard() {
                           {deletingId === employee.id
                             ? "Deleting..."
                             : "Delete"}
-                        </button>
-                        <button
-                          onClick={() => navigate("/payroll")}
-                          className="rounded bg-purple-600 px-4 py-2 text-white hover:bg-purple-700"
-                        >
-                          Payroll Management
                         </button>
 
                       </td>

@@ -7,6 +7,7 @@ import EditEmployeeForm from "./pages/employees/EditEmployeeForm"
 import Attendance from "./pages/attendance/Attendance"
 import Leave from "./pages/leave/Leave"
 import Payroll from "./pages/payroll/Payroll"
+import Performance from "./pages/performance/Performance"
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/employees/edit/:id"
           element={
@@ -40,6 +42,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/leave"
           element={
@@ -48,6 +51,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/payroll"
           element={
@@ -56,6 +60,16 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/performance"
+          element={
+            <ProtectedRoute>
+              <Performance />
+            </ProtectedRoute>
+          }
+        />
+
         <Route
           path="/attendance"
           element={
