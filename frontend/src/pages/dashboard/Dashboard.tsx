@@ -179,6 +179,12 @@ function Dashboard() {
             >
               Performance Management
             </button>
+            <button
+              onClick={() => navigate("/manager-dashboard")}
+              className="rounded-md bg-teal-600 px-5 py-2 text-white hover:bg-teal-700"
+            >
+              Manager Dashboard
+            </button>
 
           </div>
 

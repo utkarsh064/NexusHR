@@ -8,6 +8,7 @@ import Attendance from "./pages/attendance/Attendance"
 import Leave from "./pages/leave/Leave"
 import Payroll from "./pages/payroll/Payroll"
 import Performance from "./pages/performance/Performance"
+import ManagerDashboard from "./pages/manager/ManagerDashboard"
 
 function App() {
   return (
@@ -83,8 +84,17 @@ function App() {
           path="/"
           element={<Navigate to="/login" replace />}
         />
+           <Route
+                path="/manager-dashboard"
+                element={
+                  <ProtectedRoute>
+                    <ManagerDashboard />
+                  </ProtectedRoute>
+                }
+              />
 
       </Routes>
+
     </BrowserRouter>
   )
 }
