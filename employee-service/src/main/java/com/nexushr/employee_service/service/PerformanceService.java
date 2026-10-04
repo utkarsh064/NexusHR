@@ -11,15 +11,21 @@ public class PerformanceService {
 
     private final PerformanceRepository performanceRepository;
 
-    public PerformanceService(PerformanceRepository performanceRepository) {
+    public PerformanceService(
+            PerformanceRepository performanceRepository
+    ) {
         this.performanceRepository = performanceRepository;
     }
 
-    public Performance createPerformance(Performance performance) {
+    public Performance createPerformance(
+            Performance performance
+    ) {
         return performanceRepository.save(performance);
     }
 
-    public List<Performance> getEmployeePerformances(Long employeeId) {
+    public List<Performance> getEmployeePerformances(
+            Long employeeId
+    ) {
         return performanceRepository.findByEmployeeId(employeeId);
     }
 
@@ -27,10 +33,14 @@ public class PerformanceService {
         return performanceRepository.findAll();
     }
 
-    public Performance getPerformanceById(Long id) {
+    public Performance getPerformanceById(
+            Long id
+    ) {
         return performanceRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Performance record not found")
+                        new RuntimeException(
+                                "Performance record not found"
+                        )
                 );
     }
 
@@ -66,7 +76,9 @@ public class PerformanceService {
                 updatedPerformance.getFeedback()
         );
 
-        return performanceRepository.save(existingPerformance);
+        return performanceRepository.save(
+                existingPerformance
+        );
     }
 
     public void deletePerformance(Long id) {
