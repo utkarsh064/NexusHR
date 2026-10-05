@@ -10,6 +10,7 @@ import {
 import { getAttendanceCount } from "@/services/attendanceService"
 import { getPendingLeaveCount } from "@/services/leaveService"
 import { getPerformanceCount } from "@/services/performanceService"
+import NotificationListener from "../../components/notification/NotificationListener"
 
 function Dashboard() {
   const navigate = useNavigate()
@@ -115,10 +116,13 @@ function Dashboard() {
   }
 
   return (
+      <>
+      <NotificationListener employeeId={1} />
     <div className="min-h-screen bg-gray-50 px-4 py-10">
       <div className="mx-auto w-full max-w-6xl">
 
         <div className="rounded-xl border bg-white p-8 shadow-sm">
+
 
           {/* Header */}
           <div className="flex items-center justify-between">
@@ -402,6 +406,7 @@ function Dashboard() {
 
       </div>
     </div>
+    </>
   )
 }
 
