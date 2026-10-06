@@ -190,6 +190,13 @@ function Dashboard() {
               Manager Dashboard
             </button>
 
+            <button
+              onClick={() => navigate("/admin-dashboard")}
+              className="rounded-md bg-gray-800 px-5 py-2 text-white hover:bg-gray-900"
+            >
+              Admin Dashboard
+            </button>
+
           </div>
 
           {/* Key Metrics */}

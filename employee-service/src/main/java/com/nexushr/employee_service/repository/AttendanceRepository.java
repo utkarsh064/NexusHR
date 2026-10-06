@@ -15,4 +15,9 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
     );
 
     List<Attendance> findByEmployeeId(Long employeeId);
+
+    long countByAttendanceDateAndStatus(
+            LocalDate attendanceDate,
+            String status
+    );
 }

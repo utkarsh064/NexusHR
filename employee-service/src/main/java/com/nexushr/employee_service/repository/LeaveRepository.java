@@ -9,4 +9,5 @@ public interface LeaveRepository extends JpaRepository<Leave, Long> {
 
     List<Leave> findByEmployeeId(Long employeeId);
 
+    long countByStatus(String status);
 }
