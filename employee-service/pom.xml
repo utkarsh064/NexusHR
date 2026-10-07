@@ -91,6 +91,12 @@
 			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>com.twilio.sdk</groupId>
+			<artifactId>twilio</artifactId>
+			<version>13.0.0</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
