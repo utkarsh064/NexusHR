@@ -56,16 +56,30 @@ public class AuthService {
     }
 
     public AuthResponse login(LoginRequest request) {
+        long start = System.nanoTime();
 
         User user = userRepository
                 .findByUsername(request.getUsername())
                 .orElseThrow(() ->
                         new RuntimeException("Invalid username or password"));
 
-        if (!passwordEncoder.matches(
-                request.getPassword(),
-                user.getPassword())) {
+        long userLookupMs = (System.nanoTime() - start) / 1_000_000;
+        long passwordStart = System.nanoTime();
 
+        boolean passwordMatches = passwordEncoder.matches(
+                request.getPassword(),
+                user.getPassword()
+        );
+
+        long passwordCheckMs =
+                (System.nanoTime() - passwordStart) / 1_000_000;
+
+        System.out.println(
+                "[LOGIN TIMING] userLookupMs=" + userLookupMs
+                        + ", passwordCheckMs=" + passwordCheckMs
+        );
+
+        if (!passwordMatches) {
             throw new RuntimeException("Invalid username or password");
         }
 

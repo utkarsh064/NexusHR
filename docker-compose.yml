@@ -1,0 +1,95 @@
+﻿services:
+  auth-service:
+    image: nexushr-auth-service:latest
+    container_name: nexushr-auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      SERVER_PORT: "8081"
+      SPRING_DATASOURCE_URL: "jdbc:mysql://host.docker.internal:3307/nexushr?sslMode=DISABLED&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  employee-service:
+    image: nexushr-employee-service:latest
+    container_name: nexushr-employee-service
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_PORT: "8082"
+      SPRING_DATASOURCE_URL: "jdbc:mysql://host.docker.internal:3307/nexushr?sslMode=DISABLED&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_FLYWAY_URL: "jdbc:mysql://host.docker.internal:3307/nexushr?sslMode=DISABLED&allowPublicKeyRetrieval=true"
+      SPRING_FLYWAY_USER: root
+      SPRING_FLYWAY_PASSWORD: root
+      SPRING_DATA_REDIS_HOST: host.docker.internal
+      SPRING_DATA_REDIS_PORT: "6379"
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  payroll-service:
+    image: nexushr-payroll-service:latest
+    container_name: nexushr-payroll-service
+    ports:
+      - "8083:8083"
+    environment:
+      SERVER_PORT: "8083"
+      SPRING_DATASOURCE_URL: "jdbc:mysql://host.docker.internal:3307/nexushr?sslMode=DISABLED&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  api-gateway:
+    image: nexushr-api-gateway:latest
+    container_name: nexushr-api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-service
+      - employee-service
+    environment:
+      SERVER_PORT: "8080"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_0_ID: auth-service
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_0_URI: http://auth-service:8081
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_0_PREDICATES_0: "Path=/api/auth/**"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_0_FILTERS_0: "StripPrefix=1"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_1_ID: employee-service
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_1_URI: http://employee-service:8082
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_1_PREDICATES_0: "Path=/api/employees/**"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_1_FILTERS_0: "StripPrefix=1"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_2_ID: payroll-service
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_2_URI: http://payroll-service:8083
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_2_PREDICATES_0: "Path=/api/payrolls/**"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_2_FILTERS_0: "StripPrefix=1"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_3_ID: attendance-service
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_3_URI: http://employee-service:8082
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_3_PREDICATES_0: "Path=/api/attendance/**"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_3_FILTERS_0: "StripPrefix=1"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_4_ID: leave-service
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_4_URI: http://employee-service:8082
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_4_PREDICATES_0: "Path=/api/leaves/**"
+      SPRING_CLOUD_GATEWAY_SERVER_WEBMVC_ROUTES_4_FILTERS_0: "StripPrefix=1"
+
+  frontend:
+    image: nexushr-frontend:latest
+    container_name: nexushr-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api-gateway
+
+
+
+
+
+
+
