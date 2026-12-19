@@ -19,3 +19,18 @@ Thumbs.db
 # Environment / secrets
 .env
 *.env
+# Backup files
+*.bak
+*.backup
+*.day22-backup
+
+# Kubernetes secrets
+k8s/secret.yaml
+
+# Backup files
+*.bak
+*.backup
+*.day22-backup
+
+# Kubernetes secrets
+k8s/secret.yaml

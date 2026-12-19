@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:8081"
+﻿const API_BASE_URL = "http://localhost:18080/api"
 
 interface LoginRequest {
   username: string
@@ -27,3 +27,4 @@ export async function loginUser(
 
   return response.json()
 }
+
